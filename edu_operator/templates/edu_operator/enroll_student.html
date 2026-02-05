@@ -1,0 +1,34 @@
+{% extends 'edu_operator/base.html' %}
+
+{% block content %}
+<div class="container mt-5" style="max-width: 500px;">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Add Student to Workshop</h5>
+        </div>
+        <div class="card-body">
+            <p class="text-muted mb-3">Adding to: <strong>{{ workshop.title }}</strong></p>
+            
+            <form method="post">
+                {% csrf_token %}
+                
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Select Student</label>
+                    {{ form.student }} </div>
+
+                <div class="d-none">{{ form.workshop }}</div>
+
+                <div class="d-grid gap-2 mt-4">
+                    <button type="submit" class="btn btn-primary">Enroll Student</button>
+                    <a href="{% url 'workshop_enrollment_detail' workshop.id %}" class="btn btn-outline-secondary">Cancel</a>
+                </div>
+            </form>
+            
+            <hr>
+            <div class="text-center small">
+                Student not listed? <a href="{% url 'student_create' %}">Create new student profile</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

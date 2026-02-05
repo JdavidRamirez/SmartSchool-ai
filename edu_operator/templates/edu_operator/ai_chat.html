@@ -1,0 +1,43 @@
+{% extends 'edu_operator/base.html' %}
+
+{% block content %}
+<div class="container mt-4" style="max-width: 800px;">
+    <div class="text-center mb-4">
+        <h1>🤖 School Manager AI</h1>
+        <p class="text-muted">I can help you manage Workshops, Tutors, and Students.</p>
+    </div>
+
+    <div class="card shadow">
+        <div class="card-body bg-light">
+            
+            <form method="post">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="query" class="form-label fw-bold">Ask a question or give a command:</label>
+                    <textarea name="query" id="query" class="form-control" rows="3" 
+                              placeholder="e.g., 'Create a Python workshop with John tomorrow' or 'List all tutors'">{{ query }}</textarea>
+                </div>
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        <i class="bi bi-robot"></i> Ask Agent
+                    </button>
+                </div>
+            </form>
+
+            <hr class="my-4">
+
+            {% if response %}
+            <div class="alert alert-primary border-0 shadow-sm">
+                <h5 class="alert-heading fw-bold"><i class="bi bi-stars"></i> AI Response:</h5>
+                <p class="mb-0" style="white-space: pre-line;">{{ response }}</p>
+            </div>
+            {% endif %}
+            
+        </div>
+    </div>
+    
+    <div class="text-center mt-3">
+        <a href="{% url 'home' %}" class="text-decoration-none">← Back to Dashboard</a>
+    </div>
+</div>
+{% endblock %}

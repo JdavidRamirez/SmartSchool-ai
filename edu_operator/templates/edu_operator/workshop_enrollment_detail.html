@@ -1,0 +1,66 @@
+{% extends 'edu_operator/base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4 p-3 bg-white shadow-sm rounded">
+        <div>
+            <h1 class="h3 mb-1">{{ workshop.title }}</h1>
+            <p class="text-muted mb-0">
+                Tutor: {{ workshop.tutor.name }} | 
+                <span class="badge bg-info text-dark">{{ workshop.get_schedule_display }}</span>
+            </p>
+        </div>
+        <div class="btn-group">
+            <a href="{% url 'mark_attendance' workshop.id %}" class="btn btn-success">
+                📋 Take Attendance
+            </a>
+            <a href="{% url 'enroll_student' workshop.id %}" class="btn btn-primary">
+                + Enroll Student
+            </a>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-light d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Class Roster</h5>
+            <span class="badge bg-primary">{{ enrollments.count }} Students</span>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Student Name</th>
+                        <th>Email</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for enrollment in enrollments %}
+                    <tr>
+                        <td class="fw-bold">{{ enrollment.student.name }}</td>
+                        <td>{{ enrollment.student.email }}</td>
+                        <td class="text-end">
+                            <a href="{% url 'unenroll_student' enrollment.id %}" 
+                               class="btn btn-sm btn-outline-danger"
+                               onclick="return confirm('Remove {{ enrollment.student.name }}?');">
+                                Remove
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="3" class="text-center py-5 text-muted">
+                            No students enrolled yet.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <div class="mt-3">
+        <a href="{% url 'workshop_list' %}" class="text-decoration-none">← Back to Dashboard</a>
+    </div>
+</div>
+{% endblock %}
